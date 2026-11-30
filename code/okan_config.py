@@ -1,21 +1,25 @@
 import mne
+from pathlib import Path
 
 # 0 = symbolsearch
 # 1 = freeView (all free view merged)
 # 2 = allTasks (all tasks merged)
 EXPERIMENT = 1
-USE_ICA = True
+USE_ICA = False
+_HBN = Path("/home/lisa/Documents/Uni/Module/Independent Study/hbn_local")
 
-bids_root = "/path/to/mergedDataset"
-deriv_root = bids_root + "/derivatives"
+# bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / "R8"    # NDARNA421FL7
+bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / "R11"  # NDARHT518WEM
+
+deriv_root = _HBN / "derivatives" / "R11"             # Ergebnisse getrennt vom Datensatz
 subjects_dir = None
 
-subjects = "all"
+subjects = ["NDARHT518WEM"] # ["NDARNA421FL7"] | ["NDARHT518WEM"]
 
 ch_types = ["eeg"]
 interactive = False
 sessions = []
-task = ["symbolsearch", "freeView", "allTasks"][EXPERIMENT]
+task = "symbolSearch" # ["symbolsearch", "freeView", "allTasks"][EXPERIMENT]
 
 runs = "all"
 et_has_run = True
@@ -35,14 +39,14 @@ l_freq: float | None = 0.5
 h_freq: float | None = 100
 
 # data was recorded in the US
-detect_freqs = [20, 60, 80, 100]
+#detect_freqs = [20, 60, 80, 100]
 
 # determined by icalabel
 ica_h_freq: float | None = 100
 ica_l_freq = 1
 eeg_reference = "average"
 
-on_error = "continue"
+on_error = "abort" # "continue"
 
 ######### Condition analysis, not suitable for unfold ############
 
@@ -74,7 +78,7 @@ if USE_ICA:
 ica_reject = dict(eeg=400e-6)  # 600 seems to be too high
 # reject = "autoreject_local"
 
-sync_eyelink = True
+sync_eyelink = False
 # sync_eventtype_regex = "\\d-trigger=10 Image moves"
 # sync_eventtype_regex_et = "trigger=10 Image moves"
 
