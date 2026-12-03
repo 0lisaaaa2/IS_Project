@@ -6,7 +6,8 @@ from pathlib import Path
 # 2 = allTasks (all tasks merged)
 EXPERIMENT = 1
 USE_ICA = False
-_HBN = Path("/data/hbn_local")
+_HERE = Path(__file__).resolve().parent             # Project/code
+_HBN = _HERE.parent / "data" / "hbn_local"          # Project/data/hbn_local
 
 # bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / "R8"    # NDARNA421FL7
 bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / "R11"  # NDARHT518WEM
