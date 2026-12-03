@@ -6,7 +6,7 @@ from pathlib import Path
 # 2 = allTasks (all tasks merged)
 EXPERIMENT = 1
 USE_ICA = False
-_HBN = Path("/home/lisa/Documents/Uni/Module/Independent Study/hbn_local")
+_HBN = Path("/data/hbn_local")
 
 # bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / "R8"    # NDARNA421FL7
 bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / "R11"  # NDARHT518WEM
