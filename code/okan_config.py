@@ -79,7 +79,7 @@ if USE_ICA:
 ica_reject = dict(eeg=400e-6)  # 600 seems to be too high
 # reject = "autoreject_local"
 
-sync_eyelink = False
+sync_eyelink = True
 # sync_eventtype_regex = "\\d-trigger=10 Image moves"
 # sync_eventtype_regex_et = "trigger=10 Image moves"
 
@@ -87,7 +87,7 @@ sync_eyelink = False
 # as ET timestamps are absolute (start at 0) instead of being global from the full session
 
 sync_eventtype_regex = r"(?:instructed_toOpenEyes|instructed_toCloseEyes|fixpoint_ON|stim_ON|left_buttonPress|right_buttonPress|left_target|right_target|dot_no1_ON|dot_no2_ON|dot_no3_ON|dot_no4_ON|dot_no5_ON|dot_no6_ON|dot_no1_OFF|dot_no2_OFF|dot_no3_OFF|dot_no4_OFF|dot_no5_OFF|dot_no6_OFF|dot_no1_ON|dot_no2_ON|dot_no3_ON|dot_no4_ON|dot_no5_ON|dot_no6_ON|dot_no7_ON|dot_no8_ON|dot_no1_OFF|dot_no2_OFF|dot_no3_OFF|dot_no4_OFF|dot_no5_OFF|dot_no6_OFF|dot_no7_OFF|dot_no8_OFF|trialResponse|newPage|video_start|video_stop|video_start|video_stop|video_start|video_stop|video_start|video_stop)"
-sync_eventtype_regex_et = r"# Message: (?:4|8|9|11|12|13|14|15|16|17|18|20|21|22|23|24|25|26|27|28|30|81|82|83|84|101|102|103|104)"
+sync_eventtype_regex_et = r"# Message: (?:4|8|9|11|12|13|14|15|16|17|18|20|21|22|23|24|25|26|27|28|30|81|82|83|84|101|102|103|104)$"
 
 eeg_bipolar_channels = {
     "HEOG": (["E8", "E125", "E109"], ["E25", "E128", "E40"]),  # left vs right outer canthus
