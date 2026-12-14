@@ -20,7 +20,7 @@ subjects = ["NDARHT518WEM"] # ["NDARNA421FL7"] | ["NDARHT518WEM"]
 ch_types = ["eeg"]
 interactive = False
 sessions = []
-task = "symbolSearch" # ["symbolSearch", "freeView", "allTasks"][EXPERIMENT] | "symbolSearch" | "seqLearning8target"
+task = "symbolSearch" # ["symbolSearch", "freeView", "allTasks"][EXPERIMENT] | "symbolSearch" | "seqLearning8target" | "seqLearning8target"
 
 runs = "all"
 et_has_run = True
@@ -89,6 +89,8 @@ sync_eyelink = True
 sync_eventtype_regex = r"(?:instructed_toOpenEyes|instructed_toCloseEyes|fixpoint_ON|stim_ON|left_buttonPress|right_buttonPress|left_target|right_target|dot_no1_ON|dot_no2_ON|dot_no3_ON|dot_no4_ON|dot_no5_ON|dot_no6_ON|dot_no1_OFF|dot_no2_OFF|dot_no3_OFF|dot_no4_OFF|dot_no5_OFF|dot_no6_OFF|dot_no1_ON|dot_no2_ON|dot_no3_ON|dot_no4_ON|dot_no5_ON|dot_no6_ON|dot_no7_ON|dot_no8_ON|dot_no1_OFF|dot_no2_OFF|dot_no3_OFF|dot_no4_OFF|dot_no5_OFF|dot_no6_OFF|dot_no7_OFF|dot_no8_OFF|trialResponse|newPage|video_start|video_stop|video_start|video_stop|video_start|video_stop|video_start|video_stop)"
 sync_eventtype_regex_et = r"# Message: (?:4|8|9|11|12|13|14|15|16|17|18|20|21|22|23|24|25|26|27|28|30|81|82|83|84|101|102|103|104)"
 sync_eventtype_regex_fullmatch = True
+sync_eyelink_missing_et = "skip"
+
 
 eeg_bipolar_channels = {
     "HEOG": (["E8", "E125", "E109"], ["E25", "E128", "E40"]),  # left vs right outer canthus
@@ -100,6 +102,8 @@ eog_channels = ["HEOG", "VEOG"]
 sync_heog_ch = "HEOG"
 #sync_et_ch = ("L POR X [px]", "R POR X [px]") TODO: Löschen wenn sicher nicht mehr benötigt
 sync_et_ch = ("x_coordinate_eye1", "x_coordinate_eye2")
+
+sync_gauss_window = 200
 
 sync_plot_samps = 3000  # width of the xcorr plot
 
