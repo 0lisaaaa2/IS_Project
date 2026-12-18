@@ -109,7 +109,7 @@ sync_heog_ch = "HEOG"
 #sync_et_ch = ("L POR X [px]", "R POR X [px]") TODO: Löschen wenn sicher nicht mehr benötigt
 sync_et_ch = ("x_coordinate_eye1", "x_coordinate_eye2")
 
-sync_et_latency = {60: 0.056, 120: 0.010}
+sync_et_latency = {30: 0.048, 60: 0.056, 120: 0.010}
 sync_et_latency_estimate = "report"   # "report" | "off"
 
 sync_gauss_window = 200
