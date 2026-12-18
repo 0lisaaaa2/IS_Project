@@ -20,7 +20,8 @@ subjects = ["NDARHT518WEM"] # ["NDARNA421FL7"] | ["NDARHT518WEM"]
 ch_types = ["eeg"]
 interactive = False
 sessions = []
-task = "symbolSearch" # ["symbolSearch", "freeView", "allTasks"][EXPERIMENT] | "symbolSearch" | "seqLearning8target" | "seqLearning8target"
+task = ["symbolSearch", "RestingState", "DespicableMe"] # ["symbolSearch", "freeView", "allTasks"][EXPERIMENT] | "symbolSearch" | "seqLearning8target" | "seqLearning8target"
+contrasts = {t: [] for t in task}
 
 runs = "all"
 et_has_run = True
@@ -64,7 +65,7 @@ on_error = "abort" # "continue"
 # baseline: tuple[float | None, float | None] | None = (-0.2, 0)
 ###############################################################
 
-
+notch_freq = 60
 spatial_filter = None
 ica_use_icalabel = False
 
@@ -82,6 +83,7 @@ if USE_ICA:
 ica_reject = dict(eeg=400e-6)  # 600 seems to be too high
 # reject = "autoreject_local"
 ica_opticat = True
+ica_use_varratio = True
 
 event_repeated = "drop" # TODO: anschauen ob sinnvoll gesetzt
 
@@ -117,6 +119,9 @@ sync_gauss_window = 200
 sync_plot_samps = 3000  # width of the xcorr plot
 
 sync_method = "starttime"
+
+remove_blink_saccades = True
+blink_buffer = (0.05, 0.1)
 
 decode: bool = False
 run_source_estimation = False
