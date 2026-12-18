@@ -116,6 +116,8 @@ sync_gauss_window = 200
 
 sync_plot_samps = 3000  # width of the xcorr plot
 
+sync_method = "starttime"
+
 decode: bool = False
 run_source_estimation = False
 
