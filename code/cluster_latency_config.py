@@ -15,7 +15,10 @@ _HBN = Path(os.environ.get("HBN_ROOT", _HERE.parent / "data" / "hbn_local"))
 _RELEASE = os.environ.get("HBN_RELEASE", "R11")
 
 bids_root = _HBN / "HBN_AUGMENTED" / "EEG" / _RELEASE
-deriv_root = _HBN / "derivatives_latency" / _RELEASE
+# Where the results go: on the cluster set PIPELINE_OUT, locally they stay
+# next to the data
+_OUT = Path(os.environ.get("PIPELINE_OUT", _HBN / "derivatives_latency"))
+deriv_root = _OUT / _RELEASE
 subjects_dir = None
 
 subjects = "all" # ["NDARNA421FL7"] | ["NDARHT518WEM"] | "all"
