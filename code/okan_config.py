@@ -5,7 +5,7 @@ from pathlib import Path
 # 1 = freeView (all free view merged)
 # 2 = allTasks (all tasks merged)
 EXPERIMENT = 1
-USE_ICA = False
+USE_ICA = True
 _HERE = Path(__file__).resolve().parent             # Project/code
 _HBN = _HERE.parent / "data" / "hbn_local"          # Project/data/hbn_local
 
@@ -32,6 +32,9 @@ epochs_tmax = 1
 rest_epochs_duration = 1  # forced for rest, make small so not too much gets rejected
 rest_epochs_overlap = 0  # forced to be set
 baseline = None  # for later Unfold analysis
+
+# bad channel detection
+pyprep_bad_chans = True
 
 # raw_resample_sfreq: float | None = 250
 # plenty of papers use these values for HBN EEG
@@ -78,6 +81,9 @@ if USE_ICA:
 # this way we can retain epochs with blinks
 ica_reject = dict(eeg=400e-6)  # 600 seems to be too high
 # reject = "autoreject_local"
+ica_opticat = True
+
+event_repeated = "drop" # TODO: anschauen ob sinnvoll gesetzt
 
 sync_eyelink = True
 # sync_eventtype_regex = "\\d-trigger=10 Image moves"
@@ -115,8 +121,8 @@ run_source_estimation = False
 
 # montage is a GSN-HydroCel-128, but electrode positions are baked into the .set
 # the baked-in positions are identical for all subjects (not fully tested)
-# montage = mne.channels.make_standard_montage("GSN-HydroCel-128")
-# eeg_template_montage = montage
+montage = mne.channels.make_standard_montage("GSN-HydroCel-128")
+eeg_template_montage = montage
 
 drop_channels = ["Cz"]
 
